@@ -55,6 +55,18 @@ def standardize():
             new_df["description"] = df[desc_col]
             new_df["amount"] = df[amount_col].apply(clean_amount)
 
+            fname = csv_path.name
+            if "Nubank" in fname:
+                new_df = new_df[new_df["amount"] >= 0]
+            elif "NU" in fname:
+                new_df = new_df[new_df["amount"] < 0]
+                new_df = new_df[~new_df["description"].str.contains("Aplicação RDB", case=False, na=False)]
+                new_df["amount"] = new_df["amount"].abs()
+            elif "undefined" in fname:
+                new_df = new_df[new_df["amount"] < 0]
+                new_df = new_df[~new_df["description"].str.contains("Dinheiro reservado", case=False, na=False)]
+                new_df["amount"] = new_df["amount"].abs()
+
             # Salva o arquivo padronizado na pasta processed_raw
             out_path = PROC_DIR / csv_path.name
             new_df.to_csv(out_path, index=False, encoding="utf-8")
