@@ -1,3 +1,6 @@
+# IA Generated
+.agents/
+
 # Python-generated files
 __pycache__/
 *.py[oc]

@@ -1,18 +1,15 @@
 import json
 import logging
-from pathlib import Path
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 from auth import get_credentials
+from paths import CONFIG_DIR, RAW_DIR
 
 # Configuração do sistema de logs
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger(__name__)
 
 # Definição de diretórios principais e identificador da pasta no Drive
-BASE_DIR = Path(__file__).resolve().parent.parent
-CONFIG_DIR = BASE_DIR / "config"
-RAW_DIR = BASE_DIR / "raw"
 MANIFEST_PATH = CONFIG_DIR / "manifest.json"
 FOLDER_ID = "1GVchYD8NybFSkFU8jFGVZO8J-zKvpU1s"
 

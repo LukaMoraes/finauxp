@@ -26,6 +26,7 @@ If `.venv` exists, activate with `source .venv/bin/activate` before any `python`
 
 ## Behavior Rules
 
+0. First, plan and explain what you want to do and ask permission and repeat until you receive an positive answer or a cancel of action. If you receive an ok, do exactly as you explained. 
 1. If you don't know or can't do it, STOP and tell me.
 2. Run tests and lint before declaring completion (if they exist).
 3. Small, focused changes. No refactor or scope expansion without explicit request.

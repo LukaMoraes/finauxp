@@ -1,12 +1,10 @@
-from pathlib import Path
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.exceptions import RefreshError
+from paths import CONFIG_DIR
 
 # Definição de caminhos e escopos de acesso à API do Google Drive
-BASE_DIR = Path(__file__).resolve().parent.parent
-CONFIG_DIR = BASE_DIR / "config"
 CREDENTIALS_PATH = next(CONFIG_DIR.glob("client_secret_*.json"))
 TOKEN_PATH = CONFIG_DIR / "token.json"
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
