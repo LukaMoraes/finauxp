@@ -19,3 +19,5 @@ processed_raw/
 .vscode
 .obsidian
 token.md
+data/financas.db
+processed/financas.xlsx
