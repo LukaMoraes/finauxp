@@ -25,6 +25,28 @@ def parse_dates(series: pd.Series) -> pd.Series:
     return pd.to_datetime(s, format="mixed", dayfirst=True).dt.strftime("%Y-%m-%d")
 
 
+def remove_canceling_pairs(df: pd.DataFrame) -> pd.DataFrame:
+    """Remove pares consecutivos na mesma data com valores opostos (ex: +10 e -10)."""
+    dates = df["date"].tolist()
+    amounts = df["amount"].tolist()
+    keep = [True] * len(df)
+
+    i = 0
+    while i < len(df) - 1:
+        if (
+            dates[i] == dates[i + 1]
+            and amounts[i] != 0
+            and abs(amounts[i] + amounts[i + 1]) < 1e-9
+        ):
+            keep[i] = False
+            keep[i + 1] = False
+            i += 2
+        else:
+            i += 1
+
+    return df.loc[keep].reset_index(drop=True)
+
+
 def standardize() -> None:
     PROCESSED_RAW_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -46,6 +68,8 @@ def standardize() -> None:
                 "description": df[desc_col],
                 "amount": df[amount_col].apply(clean_amount),
             })
+
+            new_df = remove_canceling_pairs(new_df)
 
             fname = csv_path.name
             if "Nubank" in fname:
